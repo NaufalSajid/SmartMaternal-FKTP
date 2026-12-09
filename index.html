@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartMaternal-FKTP — Integrated Antenatal Triage & Triple Elimination CDSS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Clinical Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-row">
+          <svg width="32" height="32" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="28" height="28" rx="8" fill="#0F766E" />
+            <path d="M14 7V21M7 14H21" stroke="#CCFBF1" stroke-width="2.6" stroke-linecap="round" />
+            <circle cx="14" cy="14" r="3.5" fill="#FFFFFF" />
+          </svg>
+          <div>
+            <div class="brand-title">SmartMaternal</div>
+            <div class="brand-sub">FKTP • KIA CDSS v2.4</div>
+          </div>
+        </div>
+
+        <div class="facility-pill">
+          <div class="facility-eyebrow">PUSKESMAS UI — FKTP 014</div>
+          <div class="facility-name">Poli KIA & Antenatal Triage</div>
+        </div>
+
+        <nav class="nav-menu" id="sidebarNav" aria-label="Clinical Navigation">
+          <button class="nav-item active" data-view="queue"><span class="nav-dot"></span>KIA Triage Queue</button>
+          <button class="nav-item" data-view="ingestion"><span class="nav-dot"></span>New ANC Triage (Step 1)</button>
+          <button class="nav-item" data-view="decision"><span class="nav-dot"></span>CDSS Decision Engine</button>
+          <button class="nav-item" data-view="scenarios"><span class="nav-dot"></span>Risk & Triple Elim States</button>
+          <button class="nav-item" data-view="signoff"><span class="nav-dot"></span>Sign-off & SISRUTE</button>
+          <button class="nav-item" data-view="knowledge"><span class="nav-dot"></span>Knowledge Base & Rules</button>
+        </nav>
+      </div>
+
+      <div class="clinician-footer">
+        <div class="avatar" id="sidebarAvatar">SR</div>
+        <div>
+          <div class="clinician-name" id="sidebarClinicianName">Bd. Siti Rahmawati</div>
+          <div class="clinician-role" id="sidebarClinicianRole">Bidan KIA • Shift Pagi</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-workspace">
+      <header class="top-header">
+        <div>
+          <h1 class="page-title" id="headerTitle">KIA Antenatal Triage Queue & Surveillance</h1>
+          <p class="page-subtitle" id="headerSubtitle">
+            Puskesmas UI (FKTP-014) • K1–K6 Maternal Risk & Triple Elimination Monitoring
+          </p>
+        </div>
+        <div class="header-actions">
+          <span class="sync-pill"><span class="sync-dot"></span>SISRUTE & EHR Synced</span>
+          <div id="headerCtaSlot"></div>
+        </div>
+      </header>
+
+      <section class="content-area" id="viewRoot" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./cdss-engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
